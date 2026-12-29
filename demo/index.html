@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebHID wheels demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>WebHID wheels</h1>
+        <p>Force feedback for a racing wheel, from a web page. Chrome or Edge on a computer. Hold the wheel before you test it.</p>
+      </div>
+      <div class="actions">
+        <button id="connect" class="primary">Connect wheel</button>
+        <button id="disconnect" disabled>Disconnect</button>
+      </div>
+    </header>
+
+    <button id="stop" class="stop">Stop<small>Esc or Space</small></button>
+    <p id="fake-note" class="note" hidden>Demo mode: a pretend wheel. Nothing is sent to a real one.</p>
+
+    <div class="grid">
+      <section aria-labelledby="wheel-h">
+        <h2 id="wheel-h">Wheel</h2>
+        <p id="status" role="status">Not connected.</p>
+        <dl>
+          <div><dt>Name</dt><dd id="name">–</dd></div>
+          <div><dt>Commands</dt><dd id="protocol">–</dd></div>
+          <div><dt>USB id</dt><dd id="usb" class="num">–</dd></div>
+          <div><dt>How sure</dt><dd id="support">–</dd></div>
+        </dl>
+        <svg id="rim" viewBox="-110 -110 220 220" role="img" aria-label="The wheel's steering angle">
+          <g id="rim-turn">
+            <circle r="92" fill="none" stroke="#C5CBD8" stroke-width="16"/>
+            <path d="M-84 0 H-28 M84 0 H28 M0 28 V84" stroke="#C5CBD8" stroke-width="14" fill="none"/>
+            <circle r="30" fill="#262B3D"/>
+            <rect x="-6" y="-102" width="12" height="20" fill="#F5F7FA"/>
+          </g>
+        </svg>
+        <p class="num centre" id="angle">–</p>
+        <p class="hint" id="axis-hint">Turn the wheel or press a button on it, so the browser shows its steering.</p>
+      </section>
+
+      <section aria-labelledby="force-h">
+        <h2 id="force-h">Force</h2>
+        <label for="limit">Strength limit <output id="limit-out" class="num">20 %</output></label>
+        <input id="limit" type="range" min="0" max="100" value="20">
+        <label for="force">Push left or right, springs back <output id="force-out" class="num">0 %</output></label>
+        <input id="force" type="range" min="-100" max="100" value="0">
+        <div class="ends"><span>Left</span><span>Right</span></div>
+        <div class="row">
+          <button id="test" disabled>Test direction</button>
+          <label class="check"><input id="invert" type="checkbox"> My wheel pulls the other way</label>
+        </div>
+        <p class="hint">The test pulls gently to the right, then to the left.</p>
+      </section>
+
+      <section aria-labelledby="extras-h">
+        <h2 id="extras-h">Extras</h2>
+        <div class="row">
+          <button id="lights" disabled>Test rev lights</button>
+          <span id="leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <label for="rotation">Rotation <output id="rotation-out" class="num">900°</output></label>
+        <input id="rotation" type="range" min="180" max="900" step="10" value="900" disabled>
+        <label for="damper">Wheel's own damper <output id="damper-out" class="num">0 %</output></label>
+        <input id="damper" type="range" min="0" max="100" value="0" disabled>
+        <p class="hint">A control is greyed out when the connected wheel does not take it from a page.</p>
+      </section>
+
+      <section aria-labelledby="diag-h">
+        <h2 id="diag-h">Diagnostics</h2>
+        <p>A plain-text report about your wheel and browser, for a bug report. Nothing is sent anywhere.</p>
+        <button id="copy">Copy diagnostics</button>
+        <pre id="report" tabindex="0" hidden></pre>
+      </section>
+    </div>
+
+    <footer><a href="https://librecorsa.org">Wheel support by LibreCorsa</a></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

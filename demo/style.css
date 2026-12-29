@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: LicenseRef-MIT-Credit */
+/* The LibreCorsa look. Fonts in fonts/ are under the SIL Open Font License (the OFL-*.txt files next to them) */
+@font-face { font-family: "Chakra Petch"; font-style: italic; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: italic; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-latin-ext-700-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2020, U+20A0-20C0; }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("fonts/geist-variable.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("fonts/geist-latin-ext-variable.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2020, U+20A0-20C0; }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap; src: url("fonts/geist-mono-variable.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap; src: url("fonts/geist-mono-latin-ext-variable.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2020, U+20A0-20C0; }
+
+:root {
+  --void: #08090d; --carbon: #11131a; --titanium: #1b1f2b; --line: #262b3d; --keyline: #3a4157;
+  --chalk: #f5f7fa; --fog: #c5cbd8; --slate: #8e96aa; --volt: #ccff00; --crimson: #ff2a3c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--void); color: var(--fog); font: 15px/1.5 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 40px; }
+h1, h2, .stop { font-family: "Chakra Petch", sans-serif; font-style: italic; font-weight: 700; text-transform: uppercase; color: var(--chalk); margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1; }
+h2 { font-size: 22px; }
+p { margin: 0; }
+header { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; }
+header p { max-width: 52ch; margin-top: 10px; color: var(--slate); }
+.actions, .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button { font: 600 15px "Geist", system-ui, sans-serif; color: var(--chalk); background: var(--titanium); border: 1px solid var(--keyline); border-radius: 6px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--slate); }
+button:disabled { color: #5b6275; border-color: var(--line); cursor: default; }
+button.primary { background: var(--volt); border-color: var(--volt); color: var(--void); }
+button.stop { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; margin-top: 24px; min-height: 72px; font-size: 32px; background: var(--crimson); border-color: var(--crimson); color: var(--void); position: sticky; top: 8px; z-index: 1; }
+.stop small { font: 500 13px "Geist Mono", monospace; font-style: normal; text-transform: none; }
+:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+.note { margin-top: 12px; color: var(--chalk); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+@media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } main { padding: 24px 14px 32px; } }
+section { background: var(--carbon); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+dt { color: var(--slate); }
+dd { margin: 0; text-align: right; color: var(--chalk); overflow-wrap: anywhere; }
+.num { font-family: "Geist Mono", monospace; font-variant-numeric: tabular-nums; }
+.centre { text-align: center; color: var(--chalk); }
+.hint { color: var(--slate); font-size: 13px; }
+#rim { width: 200px; max-width: 70%; align-self: center; }
+label { display: flex; justify-content: space-between; gap: 12px; color: var(--fog); }
+label.check { justify-content: flex-start; align-items: center; min-height: 44px; }
+input[type="range"] { width: 100%; height: 32px; accent-color: var(--chalk); margin: -8px 0 0; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--chalk); }
+.ends { display: flex; justify-content: space-between; color: var(--slate); font-size: 13px; margin-top: -12px; }
+#leds { display: flex; gap: 8px; }
+#leds i { width: 16px; height: 16px; border-radius: 50%; background: var(--titanium); border: 1px solid var(--keyline); }
+#leds i.on { background: var(--chalk); border-color: var(--chalk); }
+section > button { align-self: flex-start; }
+pre { margin: 0; max-height: 260px; overflow: auto; background: #050608; border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: 12px/1.45 "Geist Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { margin-top: 28px; text-align: center; }
+footer a { color: var(--slate); }
