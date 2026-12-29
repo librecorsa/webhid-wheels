@@ -102,6 +102,11 @@ export class Wheel {
     return ids ? lookupWheel(ids.vendorId, ids.productId) : null;
   }
 
+  /** The USB vendor id of the wheel in use or last tried (a Linux udev rule names it); null before any */
+  get vendorId(): number | null {
+    return this.driver.lastVendorId();
+  }
+
   /** Listens for status changes; returns the unsubscribe */
   onStatus(listener: (status: WheelStatus) => void): () => void {
     this.listeners.add(listener);
@@ -324,14 +329,17 @@ export class Wheel {
 export class WheelError extends Error {
   readonly code: WheelStatusCode;
   readonly device: string | null;
+  /** The USB vendor id of the wheel that was tried; null when none was */
+  readonly vendorId: number | null;
   /** The text of diagnose() at the time, for a bug report */
   readonly diagnostics: string;
-  constructor(status: WheelStatus, diagnostics: string) {
+  constructor(status: WheelStatus, diagnostics: string, vendorId: number | null = null) {
     super(status.message ?? status.code);
     this.name = "WheelError";
     this.code = status.code;
     this.device = status.device;
     this.diagnostics = diagnostics;
+    this.vendorId = vendorId;
   }
 }
 
@@ -347,7 +355,7 @@ export function createWheel(options: WheelOptions = {}): Wheel {
 
 async function failed(wheel: Wheel): Promise<WheelError> {
   const status = wheel.status;
-  const error = new WheelError(status, await wheel.diagnose());
+  const error = new WheelError(status, await wheel.diagnose(), wheel.vendorId);
   await wheel.close();
   return error;
 }

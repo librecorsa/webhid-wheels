@@ -58,6 +58,7 @@ button.onclick = () => void wheel.connect();  // first time
 | `name` | The wheel's name, or `null` |
 | `protocol` | `"hid-pid"`, `"logitech-classic"`, `"logitech-hidpp"`, `"thrustmaster"` or `null` |
 | `info` | A `WheelInfo` for the connected wheel, or `null` |
+| `vendorId` | The USB vendor id of the wheel in use or last tried, or `null` |
 | `maxForce` | Read or set the cap. A lower cap applies at once |
 | `invert` | Read or set. A change zeroes the force |
 | `hasRotation`, `setRotation(deg)` | Logitech and Thrustmaster command sets |
@@ -95,7 +96,7 @@ The damper, friction and inertia are zeroed by `stop()`. Renew them every frame,
 | `restart-loop` | It kept restarting, so it is left alone |
 | `suspended` | Held off with `setSuspended` |
 
-`WheelError` carries `code`, `message`, `device` and `diagnostics`.
+`WheelError` carries `code`, `message`, `device`, `vendorId` and `diagnostics`.
 
 ## Force limiter
 
@@ -140,12 +141,12 @@ if (ids) wheel.preferDevice(ids);
 ## Linux
 
 ```js
-if (status.code === "open-refused" && hidPlatform(navigator.userAgent) === "linux") {
-  show(udevCommands(wheel.info?.vendorId ?? 0x346e));
+if (wheel.status.code === "open-refused" && hidPlatform(navigator.userAgent) === "linux") {
+  show(udevCommands(wheel.vendorId)); // a WheelError has vendorId too
 }
 ```
 
-`hidPlatform(userAgent)` returns a `HidPlatform`: `"windows"`, `"mac"`, `"linux"` or `"other"`. `isHidOpenRefusal(message)` tells Chrome's refusal to open from other errors. `udevCommands(vendorId)` returns the two terminal lines, and `UDEV_RULE_FILE` is the file they write. `wheel.info` is `null` when the open failed, so take the vendor id from the gamepad.
+`hidPlatform(userAgent)` returns a `HidPlatform`: `"windows"`, `"mac"`, `"linux"` or `"other"`. `isHidOpenRefusal(message)` tells Chrome's refusal to open from other errors. `udevCommands(vendorId)` returns the two terminal lines, and `UDEV_RULE_FILE` is the file they write.
 
 ## Other exports
 

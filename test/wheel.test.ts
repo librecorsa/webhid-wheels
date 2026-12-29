@@ -91,6 +91,17 @@ await test("a closed picker rejects with none-selected and diagnostics", async (
   assert.equal(hid.connectListeners.length, 0, "no hotplug listener is left");
 });
 
+await test("a refused open names the vendor, for the udev rule", async () => {
+  const dev = wheel();
+  dev.failOpens = 1;
+  await assert.rejects(connectWheel({ hid: fakeHid([dev]).api, deps: new FakeClock().deps, page: null }), (e) => {
+    assert.ok(e instanceof WheelError);
+    assert.equal(e.code, "open-refused");
+    assert.equal(e.vendorId, 0x1234);
+    return true;
+  });
+});
+
 await test("reconnectWheel: null with nothing allowed, the wheel when one is", async () => {
   assert.equal(await reconnectWheel({ hid: fakeHid([]).api, page: null }), null);
   const dev = wheel();
