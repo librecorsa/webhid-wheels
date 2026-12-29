@@ -17,8 +17,7 @@ export interface LogitechClassicModel {
 /**
  * Logitech wheels that take the classic 7-byte commands, all with a rotation of 40 to 900 degrees.
  *
- * The G923 for PlayStation is listed by its PC-mode id (c266) and behaves as a G29. Its centring spring, constant
- * force, stop and rev light commands were checked by hand on a c266 wheel in Chrome on macOS. Its PlayStation-mode id
+ * The G923 for PlayStation is listed by its PC-mode id (c266) and takes the G29's commands. Its PlayStation-mode id
  * (c267) is left out: it has to be switched first, after which it is another USB device.
  *
  * Also left out: the Driving Force Pro (c298), whose steering axis keeps its full range after a range change; a wheel

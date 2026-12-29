@@ -11,8 +11,8 @@
  *   fe 0d K  K  C  00 00   centring spring strength: slope K each side, clip C
  *   14 00 00 00 00 00 00   centring spring on
  *
- * The bytes are facts about the wheels, learned from the Linux drivers hid-lg4ff and new-lg4ff. Apart from what
- * {@link LOGITECH_CLASSIC_WHEELS} says about the G923, none of it has been checked on a wheel.
+ * The bytes are facts about the wheels, learned from the Linux drivers hid-lg4ff and new-lg4ff. None of these wheels
+ * is confirmed to work yet.
  */
 import {
   LOGITECH_CLASSIC_MAX_RANGE_DEG,
