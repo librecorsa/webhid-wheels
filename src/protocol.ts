@@ -106,6 +106,9 @@ export {
 export { ForceWriter, FORCE_KEEPALIVE_MS, WRITE_TIMEOUT_MS, type SessionBase, type WriterChannel } from "./writer.js";
 export {
   defaultFfbDeps,
+  type FfbDeps,
+  type HidApiLike,
+  type HidDeviceLike,
   type HidCollectionLike,
   type HidInputReportEventLike,
   type HidReportInfoLike,
