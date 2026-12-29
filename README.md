@@ -25,6 +25,7 @@
   <img alt="TypeScript types included" src="https://img.shields.io/badge/types-included-00E5FF?labelColor=08090D&logo=typescript&logoColor=white" />
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-FF2A3C?labelColor=08090D" />
   <a href="LICENSE"><img alt="MIT licence with a credit condition" src="https://img.shields.io/badge/licence-MIT%20%2B%20credit-CCFF00?labelColor=08090D" /></a>
+  <a href="https://buymeacoffee.com/alpyalayg"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a%20coffee-alpyalayg-FFDD00?labelColor=08090D&logo=buymeacoffee&logoColor=white" /></a>
 </p>
 
 </div>
@@ -106,6 +107,10 @@ Wheel support by <a href="https://librecorsa.org">LibreCorsa</a>
 If you have no such page, put it in the footer of your website or at the top of your documentation. One credit is enough, also if you use the bridge too. The badge comes [for dark](media/wheel-support-by-librecorsa.svg) and [light](media/wheel-support-by-librecorsa-on-light.svg) pages and [in one colour](media/wheel-support-by-librecorsa-mono.svg).
 
 The exact words are in the [LICENSE](LICENSE): MIT with this one condition added.
+
+## Support my work
+
+This is free, and so is the game it comes from. If it saved you some work, you can [buy me a coffee](https://buymeacoffee.com/alpyalayg). You don't have to.
 
 ## More
 
