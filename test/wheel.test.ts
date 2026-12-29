@@ -56,7 +56,7 @@ async function ready(options: WheelOptions = {}, dev = wheel()) {
   const clock = new FakeClock();
   const hid = fakeHid([dev], [dev]);
   const page = fakePage();
-  const w = createWheel({ hid: hid.api, deps: clock.deps, page: page.page, ...options });
+  const w = createWheel({ hid: hid.api, deps: clock.deps, page: page.page, maxForce: 1, ...options });
   assert.equal(await w.connect(), true);
   /** Sets a force, then lets the write and the 2 ms spacing after the one before it pass */
   const push = async (force: number) => {
@@ -130,6 +130,14 @@ await test("a classic Logitech wheel: + is a level under the middle", async () =
   assert.equal(w.info?.vendorId, 0x046d);
   await push(1);
   assert.deepEqual(dev.log.at(-1)?.data.slice(0, 3), [0x11, 0x08, 0x00]);
+  await w.close();
+});
+
+await test("without maxForce the force stops at 30 %", async () => {
+  const { w, dev, push } = await ready({ maxForce: undefined });
+  assert.equal(w.maxForce, 0.3);
+  await push(1);
+  assert.equal(magnitude(dev), -3000);
   await w.close();
 });
 

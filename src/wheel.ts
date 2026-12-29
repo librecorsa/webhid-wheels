@@ -27,8 +27,11 @@ export interface PageEvents {
   };
 }
 
+/** The cap when an app sets none */
+const DEFAULT_MAX_FORCE = 0.3;
+
 export interface WheelOptions {
-  /** Cap on the force, 0..1. Default 1 */
+  /** Cap on the force, 0..1. Default 0.3: a direct-drive wheel at full strength can hurt. Let the player raise it */
   maxForce?: number;
   /** Flip the direction, for a wheel that turns the wrong way */
   invert?: boolean;
@@ -70,7 +73,7 @@ export class Wheel {
     this.deps = options.deps ?? defaultFfbDeps;
     this.driver = new WheelDriver(options.hid, this.deps);
     this.page = options.page === undefined ? browserPage() : options.page;
-    this.cap = clampUnit(options.maxForce ?? 1);
+    this.cap = clampUnit(options.maxForce ?? DEFAULT_MAX_FORCE);
     this.inverted = options.invert ?? false;
     if (options.rotationDeg !== undefined) this.driver.setRotationDeg(options.rotationDeg);
     if (options.preferDevice) this.driver.preferDevice(options.preferDevice);

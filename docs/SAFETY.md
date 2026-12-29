@@ -23,7 +23,7 @@ A direct-drive wheel can hurt you. Start with a low `maxForce`, hold the rim for
 ## What limits the force
 
 - `setForce` takes −1..1. Anything that is not a finite number is zero.
-- `maxForce` caps it. A lower cap applies to a held force at once.
+- `maxForce` caps it, at 0.3 unless you set another. A lower cap applies to a held force at once.
 - One write is in flight at a time, at least 2 ms apart, always with the newest value.
 - `createForceLimiter` adds a slew limit and a soft start. It is optional: without it, a step from 0 to full goes to the wheel as it is.
 

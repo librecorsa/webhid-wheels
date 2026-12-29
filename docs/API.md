@@ -36,7 +36,7 @@ button.onclick = () => void wheel.connect();  // first time
 
 | Option | Default | |
 |---|---|---|
-| `maxForce` | `1` | Cap on the force, 0..1. Start low |
+| `maxForce` | `0.3` | Cap on the force, 0..1. Let the player raise it |
 | `invert` | `false` | For a wheel that turns the wrong way |
 | `rotationDeg` | the wheel's own | Rotation lock to lock, where the wheel takes it from a page |
 | `preferDevice` | none | `{ vendorId, productId }` of the wheel that steers, when several devices are allowed |
