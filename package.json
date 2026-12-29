@@ -1,0 +1,49 @@
+{
+  "name": "@librecorsa/webhid-wheels",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Racing wheel force feedback in the browser over WebHID: HID PID, Logitech and Thrustmaster wheels.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Alp Yalay",
+  "homepage": "https://librecorsa.org",
+  "repository": "github:librecorsa/webhid-wheels",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "default": "./dist/protocol.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "LICENSE"
+  ],
+  "keywords": [
+    "webhid",
+    "force-feedback",
+    "racing-wheel",
+    "sim-racing",
+    "hid-pid"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
+    "test": "tsc -p tsconfig.test.json && node --test \"test/*.test.ts\"",
+    "docs:wheels": "npm run build && node scripts/wheels-doc.mjs",
+    "demo": "npm run build && node demo/server.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
