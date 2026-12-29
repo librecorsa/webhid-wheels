@@ -6,9 +6,16 @@
   "license": "SEE LICENSE IN LICENSE",
   "author": "Alp Yalay",
   "homepage": "https://librecorsa.org",
-  "repository": "github:librecorsa/webhid-wheels",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/librecorsa/webhid-wheels.git"
+  },
+  "bugs": "https://github.com/librecorsa/webhid-wheels/issues",
   "type": "module",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

@@ -35,10 +35,8 @@ I wrote this for [LibreCorsa](https://librecorsa.org), my racing sim that runs i
 
 ## Quick start
 
-It isn't on npm yet, so install it from here:
-
 ```bash
-npm install github:librecorsa/webhid-wheels
+npm install @librecorsa/webhid-wheels
 ```
 
 ```js
@@ -91,7 +89,7 @@ Firefox and Safari don't let a page talk to USB devices. For those, and for the 
 
 A direct drive wheel is strong enough to hurt your hands, so the package lets go in every case I could think of: no new force for 250 ms, a hidden tab, a closed page, an unplugged wheel, a write that fails. [SAFETY.md](docs/SAFETY.md) lists them all, and what it can't do.
 
-Start your players on a low `maxForce`, and give them a direction test and a stop button.
+The force is capped at 30 % until you raise `maxForce`. Leave that to your players, and give them a direction test and a stop button.
 
 ## Credit LibreCorsa
 
